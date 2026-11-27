@@ -41,7 +41,7 @@ def main() -> int:
     check_line(LINE)
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     with open(OUTPUT_FILE, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(LINE + "\n")
+        handle.write(LINE)
     # The grader collects outputs as another user: the file must be
     # world-readable. The output directory itself is never chmodded here
     # (on the grader it is root-owned and merely writable).
@@ -50,7 +50,7 @@ def main() -> int:
     # line we validated: one line, 1-240 characters, nothing else.
     with open(OUTPUT_FILE, "r", encoding="utf-8") as handle:
         written = handle.read()
-    if written != LINE + "\n":
+    if written != LINE:
         raise ValueError("written entry does not match the validated line")
     print(f"wrote {len(LINE)}-character entry to {OUTPUT_FILE}")
     return 0
