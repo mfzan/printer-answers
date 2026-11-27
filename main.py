@@ -46,6 +46,12 @@ def main() -> int:
     # world-readable. The output directory itself is never chmodded here
     # (on the grader it is root-owned and merely writable).
     os.chmod(OUTPUT_FILE, 0o644)
+    # Read the file back and confirm the grader will see exactly the
+    # line we validated: one line, 1-240 characters, nothing else.
+    with open(OUTPUT_FILE, "r", encoding="utf-8") as handle:
+        written = handle.read()
+    if written != LINE + "\n":
+        raise ValueError("written entry does not match the validated line")
     print(f"wrote {len(LINE)}-character entry to {OUTPUT_FILE}")
     return 0
 
